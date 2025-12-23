@@ -1,0 +1,28 @@
+{
+  "plugins": {
+    "fzf": {
+      "rev": "8d68852",
+      "src": "https://github.com/junegunn/fzf"
+    },
+    "fzf.vim": {
+      "rev": "ddc14a6",
+      "src": "https://github.com/junegunn/fzf.vim"
+    },
+    "mason-lspconfig.nvim": [],
+    "mason-tool-installer.nvim": [],
+    "mason.nvim": [],
+    "nvim-lspconfig": [],
+    "nvim-treesitter": {
+      "rev": "42fc28ba",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+    },
+    "schemastore.nvim": {
+      "rev": "5f22999",
+      "src": "https://github.com/b0o/schemastore.nvim"
+    },
+    "vim-fugitive": {
+      "rev": "61b51c0",
+      "src": "https://github.com/tpope/vim-fugitive"
+    }
+  }
+}
