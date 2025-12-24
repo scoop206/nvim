@@ -64,12 +64,10 @@ require("lspconfig").astro.setup({
   end,
 })
 
--- rust autoformat on save
+-- Global autoformat on save for all supported filetypes
 vim.api.nvim_create_autocmd("BufWritePre", {
-  group = vim.api.nvim_create_augroup("FormatRust", { clear = true }),
-  pattern = "*.rs",
   callback = function()
-    require("conform").format({ bufnr = vim.api.nvim_get_current_buf() })
+    require("conform").format({ async = false, lsp_fallback = true })
   end,
 })
 
