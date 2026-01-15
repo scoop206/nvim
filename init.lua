@@ -18,6 +18,7 @@ require("mason-lspconfig").setup({
 		"ts_ls",
 		"eslint",
 		"prismals",
+		"prettierd",
 	},
 })
 require("mason-tool-installer").setup({
