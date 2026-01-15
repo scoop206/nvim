@@ -36,15 +36,19 @@ require("conform").setup({
 		lua = { "stylua" },
 		python = { "isort", "black" },
 		javascript = { "prettierd", "prettier", stop_after_first = true },
-		typescript = { "deno_fmt" },
+		typescript = { "prettierd", "prettier", stop_after_first = true },
 		rust = { "rustfmt" },
-		-- Use Prettier (project-local with plugins) for Astro + other web files
-		astro = { "prettier" },
-		html = { "prettier" },
-		css = { "prettier" },
-		json = { "prettier" },
-		markdown = { "prettier" },
-		yaml = { "prettier" },
+		astro = { "prettierd", "prettier", stop_after_first = true },
+		html = { "prettierd", "prettier", stop_after_first = true },
+		css = { "prettierd", "prettier", stop_after_first = true },
+		json = { "prettierd", "prettier", stop_after_first = true },
+		markdown = { "prettierd", "prettier", stop_after_first = true },
+		yaml = { "prettierd", "prettier", stop_after_first = true },
+	},
+	format_on_save = {
+		timeout_ms = 3000, -- Can lower this now (prettierd is fast); try 2000 later
+		lsp_fallback = true,
+		async = false, -- Or true if you prefer non-blocking
 	},
 })
 
@@ -63,7 +67,7 @@ require("lspconfig").astro.setup({
 		client.server_capabilities.documentFormattingProvider = false
 		client.server_capabilities.documentRangeFormattingProvider = false
 		client.server_capabilities.documentOnTypeFormattingProvider = false
-		vim.api.nvim_clear_autocmds({ group = "LspFormatting", buffer = bufnr })
+		-- vim.api.nvim_clear_autocmds({ group = "LspFormatting", buffer = bufnr })
 	end,
 })
 
