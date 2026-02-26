@@ -82,15 +82,15 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 	end,
 })
 
-vim.api.nvim_create_user_command("Rename", function()
+vim.api.nvim_create_user_command("Rename", function(opts)
 	local bufnr = vim.api.nvim_get_current_buf()
 	local current_name = vim.api.nvim_buf_get_name(bufnr)
-	local new_name = vim.fn.input("New buffer name: ", current_name)
+	local new_name = opts.args ~= "" and opts.args or vim.fn.input("New buffer name: ", current_name)
 	if new_name ~= "" and new_name ~= current_name then
 		vim.api.nvim_buf_set_name(bufnr, new_name)
 		vim.cmd("redraw")
 	end
-end, { desc = "Rename current buffer" })
+end, { nargs = "?", desc = "Rename current buffer" })
 
 -- Global defaults: 2 spaces everywhere, always use spaces
 vim.opt.tabstop = 2 -- <Tab> character width = 2 spaces
