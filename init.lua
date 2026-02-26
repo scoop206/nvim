@@ -71,12 +71,26 @@ require("lspconfig").astro.setup({
 	end,
 })
 
+require("lspconfig").eslint.setup({
+	-- only linting + fixAll quick-fixes
+})
+
 -- Global autoformat on save for all supported filetypes
 vim.api.nvim_create_autocmd("BufWritePre", {
 	callback = function()
 		require("conform").format({ async = false, lsp_fallback = true })
 	end,
 })
+
+vim.api.nvim_create_user_command("Rename", function()
+	local bufnr = vim.api.nvim_get_current_buf()
+	local current_name = vim.api.nvim_buf_get_name(bufnr)
+	local new_name = vim.fn.input("New buffer name: ", current_name)
+	if new_name ~= "" and new_name ~= current_name then
+		vim.api.nvim_buf_set_name(bufnr, new_name)
+		vim.cmd("redraw")
+	end
+end, { desc = "Rename current buffer" })
 
 -- Global defaults: 2 spaces everywhere, always use spaces
 vim.opt.tabstop = 2 -- <Tab> character width = 2 spaces
@@ -85,6 +99,8 @@ vim.opt.shiftwidth = 2 -- number of spaces used for (auto)indent
 vim.opt.expandtab = true -- convert <Tab> keypresses into spaces
 vim.opt.smarttab = true -- make <Tab> behave sensibly at start of line
 vim.wo.number = true -- line numbers
+
+vim.opt.autoread = true
 
 vim.g.mapleader = " " -- space
 
@@ -106,3 +122,13 @@ vim.keymap.set({ "n", "i" }, "<leader>h", function()
 		bufnr = vim.api.nvim_get_current_buf(),
 	})
 end, { desc = "Format buffer with conform (lsp_fallback)" })
+
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+	pattern = "*",
+	command = "if mode() != 'c' | checktime | endif",
+})
+
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+	pattern = "*",
+	command = "echohl WarningMsg | echo 'File changed on disk. Buffer reloaded.' | echohl None",
+})
