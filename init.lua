@@ -10,6 +10,13 @@ vim.pack.add({
 	{ src = "https://github.com/tpope/vim-fugitive" },
 })
 
+require("nvim-treesitter.configs").setup({
+	highlight = {
+		enable = true,
+		disable = { "markdown" },
+	},
+})
+
 require("mason").setup()
 require("mason-lspconfig").setup({
 	ensure_installed = {
@@ -71,15 +78,22 @@ require("lspconfig").astro.setup({
 	end,
 })
 
-require("lspconfig").eslint.setup({
-	-- only linting + fixAll quick-fixes
+vim.lsp.config("tailwindcss", {
+	filetypes = {
+		"astro",
+		"html",
+		"css",
+		"javascript",
+		"javascriptreact",
+		"typescript",
+		"typescriptreact",
+		"vue",
+		"svelte",
+	},
 })
 
--- Global autoformat on save for all supported filetypes
-vim.api.nvim_create_autocmd("BufWritePre", {
-	callback = function()
-		require("conform").format({ async = false, lsp_fallback = true })
-	end,
+require("lspconfig").eslint.setup({
+	-- only linting + fixAll quick-fixes
 })
 
 vim.api.nvim_create_user_command("Rename", function(opts)
@@ -115,7 +129,7 @@ vim.keymap.set("n", "<leader>f", "<cmd>Files<cr>", { desc = "FZF Files" })
 vim.keymap.set("n", "<leader>b", "<cmd>Buffers<cr>", { desc = "FZF Buffers" })
 
 -- Manual format with conform via <leader>h
-vim.keymap.set({ "n", "i" }, "<leader>h", function()
+vim.keymap.set("n", "<leader>h", function()
 	require("conform").format({
 		async = true,
 		lsp_fallback = true,
@@ -132,3 +146,12 @@ vim.api.nvim_create_autocmd("FileChangedShellPost", {
 	pattern = "*",
 	command = "echohl WarningMsg | echo 'File changed on disk. Buffer reloaded.' | echohl None",
 })
+
+vim.api.nvim_create_autocmd("TermOpen", {
+	callback = function()
+		vim.diagnostic.enable(false, { bufnr = 0 })
+	end,
+})
+
+-- Exit terminal mode with Ctrl-8 instead of Ctrl-\ Ctrl-n
+vim.keymap.set("t", "<C-8>", "<C-\\><C-n>", { noremap = true, silent = true })
