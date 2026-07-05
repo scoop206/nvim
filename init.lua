@@ -8,6 +8,7 @@ vim.pack.add({
 	{ src = "https://github.com/junegunn/fzf" },
 	{ src = "https://github.com/junegunn/fzf.vim" },
 	{ src = "https://github.com/tpope/vim-fugitive" },
+	{ src = "https://github.com/iamcco/markdown-preview.nvim" },
 })
 
 require("nvim-treesitter.configs").setup({
@@ -25,6 +26,7 @@ require("mason-lspconfig").setup({
 		"ts_ls",
 		"eslint",
 		"prismals",
+		"gopls",
 	},
 })
 require("mason-tool-installer").setup({
@@ -33,8 +35,8 @@ require("mason-tool-installer").setup({
 		"tailwindcss",
 		"graphql",
 		"pyright",
-		"rustfmt",
 		"astro",
+		"goimports",
 	},
 })
 
@@ -45,6 +47,7 @@ require("conform").setup({
 		javascript = { "prettierd", "prettier", stop_after_first = true },
 		typescript = { "prettierd", "prettier", stop_after_first = true },
 		rust = { "rustfmt" },
+		go = { "goimports" },
 		astro = { "prettierd", "prettier", stop_after_first = true },
 		html = { "prettierd", "prettier", stop_after_first = true },
 		css = { "prettierd", "prettier", stop_after_first = true },
@@ -113,6 +116,7 @@ vim.opt.shiftwidth = 2 -- number of spaces used for (auto)indent
 vim.opt.expandtab = true -- convert <Tab> keypresses into spaces
 vim.opt.smarttab = true -- make <Tab> behave sensibly at start of line
 vim.wo.number = true -- line numbers
+vim.opt.signcolumn = "yes"
 
 vim.opt.autoread = true
 
@@ -127,6 +131,17 @@ vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { noremap = true, si
 -- FZF bindings
 vim.keymap.set("n", "<leader>f", "<cmd>Files<cr>", { desc = "FZF Files" })
 vim.keymap.set("n", "<leader>b", "<cmd>Buffers<cr>", { desc = "FZF Buffers" })
+vim.keymap.set("n", "<leader>rg", function()
+	vim.cmd("RG " .. vim.fn.expand("<cword>"))
+end, { desc = "FZF Rg word under cursor" })
+vim.keymap.set("x", "<leader>rg", function()
+	-- yank the visual selection into the "v" register without clobbering the unnamed register
+	local saved = vim.fn.getreg('"')
+	vim.cmd('noautocmd normal! "vy')
+	local text = vim.fn.getreg("v")
+	vim.fn.setreg('"', saved)
+	vim.cmd("RG " .. vim.fn.fnameescape(text))
+end, { desc = "FZF Rg visual selection" })
 
 -- Manual format with conform via <leader>h
 vim.keymap.set("n", "<leader>h", function()
@@ -158,12 +173,12 @@ vim.keymap.set("t", "<C-8>", "<C-\\><C-n>", { noremap = true, silent = true })
 
 -- Prevent quitting if terminal buffers are open
 local function safe_quit(o)
-  for _, b in ipairs(vim.api.nvim_list_bufs()) do
-    if vim.api.nvim_buf_is_valid(b) and vim.bo[b].buftype == "terminal" then
-      return vim.notify("terminal open — use :q! to force quit", vim.log.levels.WARN)
-    end
-  end
-  vim.cmd(o.bang and "quit!" or "quit")
+	for _, b in ipairs(vim.api.nvim_list_bufs()) do
+		if vim.api.nvim_buf_is_valid(b) and vim.bo[b].buftype == "terminal" then
+			return vim.notify("terminal open — use :q! to force quit", vim.log.levels.WARN)
+		end
+	end
+	vim.cmd(o.bang and "quit!" or "quit")
 end
 vim.api.nvim_create_user_command("Q", safe_quit, { bang = true })
 vim.cmd([[cnoreabbrev <expr> q getcmdtype()==':' ? 'Q' : 'q']])
