@@ -17,8 +17,9 @@
     "mason.nvim": [],
     "nvim-lspconfig": [],
     "nvim-treesitter": {
-      "rev": "42fc28ba",
-      "src": "https://github.com/nvim-treesitter/nvim-treesitter"
+      "rev": "cf12346a",
+      "src": "https://github.com/nvim-treesitter/nvim-treesitter",
+      "version": "'master'"
     },
     "schemastore.nvim": {
       "rev": "5f22999",

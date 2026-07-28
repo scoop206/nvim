@@ -3,7 +3,7 @@ vim.pack.add({
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/mason-org/mason-lspconfig.nvim" },
 	{ src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
-	{ src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "master" },
 	{ src = "https://github.com/b0o/schemastore.nvim" },
 	{ src = "https://github.com/junegunn/fzf" },
 	{ src = "https://github.com/junegunn/fzf.vim" },
@@ -12,6 +12,20 @@ vim.pack.add({
 })
 
 require("nvim-treesitter.configs").setup({
+	ensure_installed = {
+		"lua",
+		"rust",
+		"go",
+		"python",
+		"typescript",
+		"tsx",
+		"javascript",
+		"json",
+		"astro",
+		"html",
+		"css",
+		"yaml",
+	},
 	highlight = {
 		enable = true,
 		disable = { "markdown" },
