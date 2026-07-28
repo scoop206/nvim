@@ -137,10 +137,10 @@ vim.opt.autoread = true
 vim.g.mapleader = " " -- space
 
 -- LSP hover
-vim.keymap.set("n", "K", vim.lsp.buf.hover, { noremap = true, silent = true })
+vim.keymap.set("n", "K", vim.lsp.buf.hover, { silent = true })
 
 -- Show diagnostic float
-vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { noremap = true, silent = true })
+vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { silent = true })
 
 -- FZF bindings
 vim.keymap.set("n", "<leader>f", "<cmd>Files<cr>", { desc = "FZF Files" })
@@ -183,7 +183,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 -- Exit terminal mode with Ctrl-8 instead of Ctrl-\ Ctrl-n
-vim.keymap.set("t", "<C-8>", "<C-\\><C-n>", { noremap = true, silent = true })
+vim.keymap.set("t", "<C-8>", "<C-\\><C-n>", { silent = true })
 
 -- Prevent quitting if terminal buffers are open
 local function safe_quit(o)
