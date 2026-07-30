@@ -1,32 +1,44 @@
 {
   "plugins": {
     "fzf": {
-      "rev": "8d68852",
+      "rev": "8d688521fe5a02087a0ab828c4f2594927073eb3",
       "src": "https://github.com/junegunn/fzf"
     },
     "fzf.vim": {
-      "rev": "ddc14a6",
+      "rev": "ddc14a6a5471147e2a38e6b32a7268282f669b0a",
       "src": "https://github.com/junegunn/fzf.vim"
     },
     "markdown-preview.nvim": {
-      "rev": "a923f5f",
+      "rev": "a923f5fc5ba36a3b17e289dc35dc17f66d0548ee",
       "src": "https://github.com/iamcco/markdown-preview.nvim"
     },
-    "mason-lspconfig.nvim": [],
-    "mason-tool-installer.nvim": [],
-    "mason.nvim": [],
-    "nvim-lspconfig": [],
+    "mason-lspconfig.nvim": {
+      "rev": "7f9a39fcd2ac6e979001f857727d606888f5909c",
+      "src": "https://github.com/mason-org/mason-lspconfig.nvim"
+    },
+    "mason-tool-installer.nvim": {
+      "rev": "517ef5994ef9d6b738322664d5fdd948f0fdeb46",
+      "src": "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim"
+    },
+    "mason.nvim": {
+      "rev": "7dc4facca9702f95353d5a1f87daf23d78e31c2a",
+      "src": "https://github.com/mason-org/mason.nvim"
+    },
+    "nvim-lspconfig": {
+      "rev": "d89f4891f0720cd2598e4bdd60010d8784b2ac8a",
+      "src": "https://github.com/neovim/nvim-lspconfig"
+    },
     "nvim-treesitter": {
-      "rev": "cf12346a",
+      "rev": "cf12346a3414fa1b06af75c79faebe7f76df080a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'master'"
     },
     "schemastore.nvim": {
-      "rev": "5f22999",
+      "rev": "5f2299987a1937612c910f00db39156bab6a6b35",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "vim-fugitive": {
-      "rev": "61b51c0",
+      "rev": "61b51c09b7c9ce04e821f6cf76ea4f6f903e3cf4",
       "src": "https://github.com/tpope/vim-fugitive"
     }
   }
