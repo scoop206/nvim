@@ -182,8 +182,8 @@ vim.api.nvim_create_autocmd("TermOpen", {
 	end,
 })
 
--- Exit terminal mode with Ctrl-8 instead of Ctrl-\ Ctrl-n
-vim.keymap.set("t", "<C-8>", "<C-\\><C-n>", { silent = true })
+-- Exit terminal mode with Ctrl-o instead of Ctrl-\ Ctrl-n
+vim.keymap.set("t", "<C-o>", "<C-\\><C-n>", { silent = true })
 
 -- Prevent quitting if terminal buffers are open
 local function safe_quit(o)
