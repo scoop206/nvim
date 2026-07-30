@@ -37,7 +37,7 @@ The default key combo on this is rough.
 ( turned out Ctrl-8 was reserved by old school tty or something. dang)
 
 ```
--- Exit terminal mode with ~~Ctrl-8~~ Ctrl-o in addition to Ctrl-\ Ctrl-n
+-- Exit terminal mode with Ctrl-o in addition to Ctrl-\ Ctrl-n
 vim.keymap.set("t", "<C-o>", "<C-\\><C-n>", { noremap = true, silent = true })
 ```
 
