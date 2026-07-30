@@ -157,6 +157,9 @@ vim.keymap.set("x", "<leader>rg", function()
 	vim.cmd("RG " .. vim.fn.fnameescape(text))
 end, { desc = "FZF Rg visual selection" })
 
+-- Launch Frame Claude buffer
+vim.keymap.set("n", "<leader>c", "<cmd>FrameClaude<cr>", { desc = "Frame: Claude" })
+
 -- Manual format with conform via <leader>h
 vim.keymap.set("n", "<leader>h", function()
 	require("conform").format({
@@ -182,8 +185,10 @@ vim.api.nvim_create_autocmd("TermOpen", {
 	end,
 })
 
--- Exit terminal mode with Ctrl-o instead of Ctrl-\ Ctrl-n
-vim.keymap.set("t", "<C-o>", "<C-\\><C-n>", { silent = true })
+-- Exit terminal mode with Ctrl-; instead of Ctrl-\ Ctrl-n
+-- (Ctrl-o collided with Claude Code's toggle-transcript; Ctrl-; needs a
+--  terminal that speaks the kitty keyboard protocol — Ghostty does)
+vim.keymap.set("t", "<C-;>", "<C-\\><C-n>", { silent = true })
 
 -- Prevent quitting if terminal buffers are open
 local function safe_quit(o)

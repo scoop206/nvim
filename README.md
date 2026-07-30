@@ -33,12 +33,14 @@ end, { nargs = "?", desc = "Rename current buffer" })
 ### 2. Easier term mode exit
 
 The default key combo on this is rough.  
-~~Ctrl-8~~ Ctrl-o is right up the middle (way better).  
-( turned out Ctrl-8 was reserved by old school tty or something. dang)
+~~Ctrl-8~~ ~~Ctrl-o~~ Ctrl-; is right up the middle (way better).  
+( turned out Ctrl-8 was reserved by old school tty or something. dang)  
+( and Ctrl-o collided with Claude Code's toggle-transcript, so out it went too )  
+( heads up: Ctrl-; only registers in terminals that speak the kitty keyboard protocol — Ghostty does; plain tmux/xterm won't )
 
 ```
--- Exit terminal mode with Ctrl-o in addition to Ctrl-\ Ctrl-n
-vim.keymap.set("t", "<C-o>", "<C-\\><C-n>", { noremap = true, silent = true })
+-- Exit terminal mode with Ctrl-; in addition to Ctrl-\ Ctrl-n
+vim.keymap.set("t", "<C-;>", "<C-\\><C-n>", { silent = true })
 ```
 
 ### 3. Prevent yourself from nuking the multiplexer
