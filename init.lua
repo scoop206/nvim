@@ -1,9 +1,34 @@
+-- Keep tree-sitter parsers in sync with the nvim-treesitter `main` branch:
+-- whenever vim.pack installs/updates it, recompile all installed parsers so
+-- their grammars match the plugin's queries (main requires this — it's the
+-- vim.pack equivalent of the README's `:TSUpdate` build hook). Registered
+-- before vim.pack.add() so it also fires on first install.
+vim.api.nvim_create_autocmd("PackChanged", {
+	callback = function(ev)
+		if ev.data.spec.name ~= "nvim-treesitter" then
+			return
+		end
+		if ev.data.kind ~= "install" and ev.data.kind ~= "update" then
+			return
+		end
+		-- Ensure the plugin's Lua is loaded before requiring it (e.g. on install).
+		if not ev.data.active then
+			pcall(vim.cmd.packadd, "nvim-treesitter")
+		end
+		local ok, nts = pcall(require, "nvim-treesitter")
+		if ok then
+			vim.notify("nvim-treesitter changed — updating parsers (:TSUpdate)", vim.log.levels.INFO)
+			nts.update() -- async; updates all installed parsers
+		end
+	end,
+})
+
 vim.pack.add({
 	{ src = "https://github.com/neovim/nvim-lspconfig" },
 	{ src = "https://github.com/mason-org/mason.nvim" },
 	{ src = "https://github.com/mason-org/mason-lspconfig.nvim" },
 	{ src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
-	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "master" },
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 	{ src = "https://github.com/b0o/schemastore.nvim" },
 	{ src = "https://github.com/junegunn/fzf" },
 	{ src = "https://github.com/junegunn/fzf.vim" },
@@ -11,25 +36,47 @@ vim.pack.add({
 	{ src = "https://github.com/iamcco/markdown-preview.nvim" },
 })
 
-require("nvim-treesitter.configs").setup({
-	ensure_installed = {
+-- nvim-treesitter `main` branch API (the `master`-branch `configs.setup{}` API
+-- no longer exists). Parsers are compiled locally via the tree-sitter CLI.
+-- `install` is async and a no-op for parsers already installed.
+require("nvim-treesitter").install({
+	"lua",
+	"rust",
+	"go",
+	"python",
+	"typescript",
+	"tsx",
+	"javascript",
+	"json",
+	"astro",
+	"html",
+	"css",
+	"yaml",
+})
+
+-- `main` does not auto-enable highlighting; start it per buffer. The pattern
+-- list is exactly the filetypes we install parsers for, so markdown is
+-- intentionally excluded (matching the previous `highlight.disable` setting).
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = {
 		"lua",
 		"rust",
 		"go",
 		"python",
 		"typescript",
-		"tsx",
+		"typescriptreact",
 		"javascript",
+		"javascriptreact",
 		"json",
 		"astro",
 		"html",
 		"css",
 		"yaml",
 	},
-	highlight = {
-		enable = true,
-		disable = { "markdown" },
-	},
+	callback = function()
+		-- pcall: a parser may still be compiling on first launch; ignore until ready.
+		pcall(vim.treesitter.start)
+	end,
 })
 
 require("mason").setup()

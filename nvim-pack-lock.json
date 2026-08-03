@@ -31,7 +31,7 @@
     "nvim-treesitter": {
       "rev": "cf12346a3414fa1b06af75c79faebe7f76df080a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
-      "version": "'master'"
+      "version": "'main'"
     },
     "schemastore.nvim": {
       "rev": "5f2299987a1937612c910f00db39156bab6a6b35",
