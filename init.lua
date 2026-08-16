@@ -210,14 +210,25 @@ end, { desc = "FZF Rg visual selection" })
 -- the frame checkout. See frame README "Buffer previews in fzf".
 local frame_buf_preview = vim.fn.expand("~/git_repos/frame/bin/buf-preview.sh")
 if vim.fn.executable(frame_buf_preview) == 1 then
-	vim.api.nvim_create_user_command("Buffers", function(o)
-		local stock = vim.api.nvim_get_runtime_file("bin/preview.sh", false)[1] or ""
-		vim.fn["fzf#vim#buffers"](o.args, {
-			options = { "--preview", vim.fn.shellescape(frame_buf_preview) .. " "
-				.. vim.fn.shellescape(stock) .. " {1} {3}" },
-		}, o.bang and 1 or 0)
-	end, { bang = true, bar = true, nargs = "?", complete = "buffer",
-		desc = "fzf buffers with buffer-first preview (frame)" })
+	vim.api.nvim_create_user_command(
+		"Buffers",
+		function(o)
+			local stock = vim.api.nvim_get_runtime_file("bin/preview.sh", false)[1] or ""
+			vim.fn["fzf#vim#buffers"](o.args, {
+				options = {
+					"--preview",
+					vim.fn.shellescape(frame_buf_preview) .. " " .. vim.fn.shellescape(stock) .. " {1} {3}",
+				},
+			}, o.bang and 1 or 0)
+		end,
+		{
+			bang = true,
+			bar = true,
+			nargs = "?",
+			complete = "buffer",
+			desc = "fzf buffers with buffer-first preview (frame)",
+		}
+	)
 end
 
 -- Launch Frame Claude buffer
