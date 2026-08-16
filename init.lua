@@ -189,6 +189,9 @@ vim.keymap.set("n", "K", vim.lsp.buf.hover, { silent = true })
 -- Show diagnostic float
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { silent = true })
 
+-- FZF speed up
+vim.env.FZF_DEFAULT_COMMAND = 'rg --files --hidden --glob "!.git/**" --glob "!node_modules/**"'
+
 -- FZF bindings
 vim.keymap.set("n", "<leader>f", "<cmd>Files<cr>", { desc = "FZF Files" })
 vim.keymap.set("n", "<leader>b", "<cmd>Buffers<cr>", { desc = "FZF Buffers" })
@@ -210,25 +213,21 @@ end, { desc = "FZF Rg visual selection" })
 -- the frame checkout. See frame README "Buffer previews in fzf".
 local frame_buf_preview = vim.fn.expand("~/git_repos/frame/bin/buf-preview.sh")
 if vim.fn.executable(frame_buf_preview) == 1 then
-	vim.api.nvim_create_user_command(
-		"Buffers",
-		function(o)
-			local stock = vim.api.nvim_get_runtime_file("bin/preview.sh", false)[1] or ""
-			vim.fn["fzf#vim#buffers"](o.args, {
-				options = {
-					"--preview",
-					vim.fn.shellescape(frame_buf_preview) .. " " .. vim.fn.shellescape(stock) .. " {1} {3}",
-				},
-			}, o.bang and 1 or 0)
-		end,
-		{
-			bang = true,
-			bar = true,
-			nargs = "?",
-			complete = "buffer",
-			desc = "fzf buffers with buffer-first preview (frame)",
-		}
-	)
+	vim.api.nvim_create_user_command("Buffers", function(o)
+		local stock = vim.api.nvim_get_runtime_file("bin/preview.sh", false)[1] or ""
+		vim.fn["fzf#vim#buffers"](o.args, {
+			options = {
+				"--preview",
+				vim.fn.shellescape(frame_buf_preview) .. " " .. vim.fn.shellescape(stock) .. " {1} {3}",
+			},
+		}, o.bang and 1 or 0)
+	end, {
+		bang = true,
+		bar = true,
+		nargs = "?",
+		complete = "buffer",
+		desc = "fzf buffers with buffer-first preview (frame)",
+	})
 end
 
 -- FrameName - quick copy of the current frame name
