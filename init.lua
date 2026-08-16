@@ -231,7 +231,7 @@ if vim.fn.executable(frame_buf_preview) == 1 then
 end
 
 -- FrameName - quick copy of the current frame name
-vim.keymap.set("n", "<leader>fn", "<cmd>FrameName<cr>", { desc = "Frame: Name" })
+vim.keymap.set("n", "<leader>n", "<cmd>FrameName<cr>", { desc = "Frame: Name" })
 
 -- Launch Frame Claude buffer
 vim.keymap.set("n", "<leader>c", "<cmd>FrameClaude<cr>", { desc = "Frame: Claude" })
