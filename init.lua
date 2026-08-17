@@ -242,11 +242,22 @@ vim.keymap.set("n", "<leader>l", ":FrameClaude ", { desc = "Frame: ask Claude" }
 -- FrameClaude: Ask Claude a typed question about the visual selection
 vim.keymap.set("x", "<leader>l", ":FrameClaude ", { desc = "Frame: ask Claude (selection)" })
 
+-- GitCommitAll
+vim.keymap.set("n", "<leader>a", ":!git add --all<cr>", { desc = "Git: add all uncommited)" })
+
 -- FrameMerge
-vim.keymap.set("n", "<leader>m", ":FrameMerge<cr>", { desc = "Frame: ask Claude (selection)" })
+vim.keymap.set("n", "<leader>m", ":FrameMerge<cr>", { desc = "Frame: git merge into primary branch)" })
 
 -- FramePush
-vim.keymap.set("n", "<leader>p", ":FramePush<cr>", { desc = "Frame: ask Claude (selection)" })
+vim.keymap.set("n", "<leader>p", ":FramePush<cr>", { desc = "Frame: git push upstead (deploy)" })
+
+-- FrameDown
+vim.keymap.set(
+	"n",
+	"<leader>d",
+	":FrameDown<cr>",
+	{ desc = "Frame: Tear down frame, rm worktree and branch (if all guards pass)" }
+)
 
 -- Manual format with conform via <leader>h
 vim.keymap.set("n", "<leader>h", function()
