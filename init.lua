@@ -243,10 +243,10 @@ vim.keymap.set("n", "<leader>l", ":FrameClaude ", { desc = "Frame: ask Claude" }
 vim.keymap.set("x", "<leader>l", ":FrameClaude ", { desc = "Frame: ask Claude (selection)" })
 
 -- FrameMerge
-vim.keymap.set("x", "<leader>m", ":FrameMerge ", { desc = "Frame: ask Claude (selection)" })
+vim.keymap.set("n", "<leader>m", ":FrameMerge ", { desc = "Frame: ask Claude (selection)" })
 
 -- FramePush
-vim.keymap.set("x", "<leader>p", ":FramePush ", { desc = "Frame: ask Claude (selection)" })
+vim.keymap.set("n", "<leader>p", ":FramePush ", { desc = "Frame: ask Claude (selection)" })
 
 -- Manual format with conform via <leader>h
 vim.keymap.set("n", "<leader>h", function()
