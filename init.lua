@@ -236,11 +236,17 @@ vim.keymap.set("n", "<leader>n", "<cmd>FrameName<cr>", { desc = "Frame: Name" })
 -- Launch Frame Claude buffer
 vim.keymap.set("n", "<leader>c", "<cmd>FrameClaude<cr>", { desc = "Frame: Claude" })
 
--- Ask Claude a typed question (about the current line)
+-- FrameClaude: Ask Claude a typed question (about the current line)
 vim.keymap.set("n", "<leader>l", ":FrameClaude ", { desc = "Frame: ask Claude" })
 
--- Ask Claude a typed question about the visual selection
+-- FrameClaude: Ask Claude a typed question about the visual selection
 vim.keymap.set("x", "<leader>l", ":FrameClaude ", { desc = "Frame: ask Claude (selection)" })
+
+-- FrameMerge
+vim.keymap.set("x", "<leader>m", ":FrameMerge ", { desc = "Frame: ask Claude (selection)" })
+
+-- FramePush
+vim.keymap.set("x", "<leader>p", ":FramePush ", { desc = "Frame: ask Claude (selection)" })
 
 -- Manual format with conform via <leader>h
 vim.keymap.set("n", "<leader>h", function()
