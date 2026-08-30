@@ -189,6 +189,9 @@ vim.keymap.set("n", "K", vim.lsp.buf.hover, { silent = true })
 -- Show diagnostic float
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { silent = true })
 
+-- Netrw file explorer
+vim.keymap.set("n", "<leader>x", "<cmd>Explore<cr>", { desc = "Netrw: Explore" })
+
 -- FZF speed up
 vim.env.FZF_DEFAULT_COMMAND = 'rg --files --hidden --glob "!.git/**" --glob "!node_modules/**"'
 
