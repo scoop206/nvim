@@ -33,6 +33,7 @@ vim.pack.add({
 	{ src = "https://github.com/junegunn/fzf" },
 	{ src = "https://github.com/junegunn/fzf.vim" },
 	{ src = "https://github.com/tpope/vim-fugitive" },
+	{ src = "https://github.com/catgoose/nvim-colorizer.lua" },
 	{ src = "https://github.com/iamcco/markdown-preview.nvim" },
 })
 
@@ -78,6 +79,9 @@ vim.api.nvim_create_autocmd("FileType", {
 		pcall(vim.treesitter.start)
 	end,
 })
+
+vim.opt.termguicolors = true
+require("colorizer").setup()
 
 require("mason").setup()
 require("mason-lspconfig").setup({
